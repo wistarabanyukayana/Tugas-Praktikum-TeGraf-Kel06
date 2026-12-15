@@ -3,6 +3,8 @@
 ## Soal
 
 ![Soal](./SOAL.png)
+<img width="887" height="656" alt="image" src="https://github.com/user-attachments/assets/d9edc8ff-70ce-4c46-a0fc-b24853344cb2" />
+
 
 ## Pendekatan & Algoritma
 
