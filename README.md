@@ -4,9 +4,9 @@
 
 | Nama | NRP | GitHub |
 | --- | --- | --- |
-| | | [@wistarabanyukayana](https://github.com/wistarabanyukayana) |
-| | | [@Jijidd](https://github.com/Jijidd) |
-| | | [@CarolineAlverina](https://github.com/CarolineAlverina) |
+| Wistara Banyu Kayana | 5025251098 | [@wistarabanyukayana](https://github.com/wistarabanyukayana) |
+| Moh. Zidan Ilmi Alwi | 5025251116 | [@Jijidd](https://github.com/Jijidd) |
+| Caroline Alverina | 5025251097 | [@CarolineAlverina](https://github.com/CarolineAlverina) |
 
 ## Daftar Tugas
 
