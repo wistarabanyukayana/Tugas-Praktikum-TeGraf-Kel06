@@ -50,11 +50,78 @@ root
      2. Untuk 1: angka di kanannya adalah 2, dan 2 > 1, jadi 2 jadi anak dari 1.
      3. Untuk 2 (anak root): tidak ada angka di kanannya, jadi ia daun.
      4. Total 4 node, sehingga hitung menjadi 4.
-     
+
+3. `cari_lis(node, jalur, hasil)`
+
+- `jalur` = angka dari root sampai node yang sedang dikunjungi.
+- `hasil` = `[panjang_terbaik, daftar_semua_LIS]`.
+- Di setiap node: jika `jalur` lebih panjang dari yang terbaik, hasil lama dibuang; jika sama panjang dan belum ada, jalur disimpan. Lalu tiap anak ditelusuri dengan pola `append` → rekursi → `pop` (*backtracking*).
+ 
+Jejak `jalur` pada `[1, 2]`: `[]` → `[1]` (LIS = `[1]`) → `[1, 2]` (LIS = `[1, 2]`) → `[1]` → `[]` → `[2]` (lebih pendek, diabaikan). Hasil: panjang 2, satu LIS `1 -> 2`.
+
+4. `atur_posisi(node, level, st)`
+ 
+Mengisi `level` dan `x` tiap node (belum menggambar).
+ 
+- **Daun:** `x = daun * slot + slot // 2`, kolom berurutan dari kiri.
+- **Node dengan anak:** `x` di tengah anak pertama dan anak terakhir: `(x_anak_pertama + x_anak_terakhir) // 2`.
+- `st` menyimpan `slot` (lebar jatah tiap daun), `daun` (penghitung daun), dan `level_maks`.
+ 
+Pada `[1, 2]` (slot = 4): daun `2` (anak dari `1`) `x = 2`; node `1` `x = 2`; daun `2` (anak root) `x = 6`; root `x = 4`.
+
+5. `gambar_garis(node, kanvas)`
+ 
+Menulis garis di kanvas (daftar baris berisi karakter spasi):
+ 
+- Garis horizontal `.` di baris node, dari kolom anak pertama sampai anak terakhir (hanya jika anak > 1).
+- Di baris tepat di bawahnya, di kolom tiap anak: `/` untuk anak paling kiri, `\` untuk anak paling kanan, `|` untuk anak di tengah atau anak tunggal.
+ 
+6. `gambar_label(node, kanvas)`
+ 
+Menulis `label` di baris `level * 2`, berpusat di kolom `x` (mulai dari `x - panjang_label // 2`). Dipanggil **setelah** `gambar_garis` agar angka menimpa garis, bukan sebaliknya.
+ 
+7. `gambar_pohon(root, deret)`
+ 
+Mengatur semuanya: menentukan lebar slot dari angka terpanjang → `atur_posisi` → menghitung lebar kanvas (`daun * slot + 4`) → jika melebihi `MAKS_LEBAR` (600) tampilkan pesan dan berhenti → buat kanvas (`level_maks * 2 + 1` baris) → `gambar_garis` → `gambar_label` → cetak tiap baris (`rstrip` membuang spasi di ujung kanan).
+ 
+8. `proses(deret, tampil_pohon)`
+ 
+Deret kosong → pesan dan berhenti. Selanjutnya: cetak deret → `bangun_pohon` → `cari_lis` → gambar pohon (jika `tampil_pohon`) → cetak jumlah node, jumlah edge (`jumlah_node - 1`), panjang LIS, dan semua LIS.
+ 
+Output untuk `[1, 2]`:
+ 
+```
+Jumlah node (termasuk root) : 4  -> edge = 3 (v - 1)
+Panjang LIS                 : 2
+Semua LIS (1 kemungkinan):
+  1. 1 -> 2
+```
+ 
+9. `baca_n`, `input_manual`, `contoh_slide`, `deret_acak`
+ 
+Semuanya mengembalikan satu deret, atau `None` jika gagal.
+ 
+- `baca_n()`: meminta jumlah bilangan; tidak valid jika bukan angka atau di luar 1–20.
+- `input_manual()`: memakai `baca_n()`, lalu membaca angka satu baris (`split()`); ditolak jika ada yang bukan angka (`try/except ValueError`) atau jumlahnya tidak tepat `n`.
+- `contoh_slide()`: mengembalikan `[4, 1, 13, 7, 0, 2, 8, 11, 3]`.
+- `deret_acak()`: `n` angka acak 0–19 (`random.randint`).
+ 
+10. `main()`
+ 
+Variabel `tampil_pohon` menyimpan status ON/OFF gambar pohon. Loop `while True` menampilkan menu: pilihan `1/2/3` mengisi `deret`, `4` membalik `tampil_pohon` (lalu `continue`), `0` keluar (`break`), selain itu pesan "Pilihan tidak dikenal". Di akhir tiap iterasi, jika `deret is not None`, dipanggil `proses(deret, tampil_pohon)`. Baris `if __name__ == "__main__"` membuat `main()` hanya jalan saat file dieksekusi langsung.
 
 ## Cara Menjalankan
 
-<!-- Langkah-langkah menjalankan program -->
+Prasyarat: Python 3 sudah terpasang
+ 
+```
+cd <folder tempat tugas_1.py berada>
+python tugas_1.py
+```
+ 
+Jika perintah `python` tidak dikenali di Windows, gunakan `py tugas_1.py`.
+
+Lebarkan jendela terminal agar gambar pohon tidak terpotong.
 
 ## Hasil / Output
 
