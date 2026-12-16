@@ -193,10 +193,13 @@ Kontrol (tombol di panel kanan atau keyboard):
 
 
 **Open tour** (mode Result):
+<img width="1045" height="1018" alt="image" src="https://github.com/user-attachments/assets/011fd1b7-a2d2-4c8c-82e4-a86fd9b9a28e" />
 
 
 **Closed tour** (garis biru adalah langkah penutup ke kotak awal):
+<img width="1056" height="1017" alt="image" src="https://github.com/user-attachments/assets/bed0adad-3c38-4248-ae2f-8aa01e7fc9bd" />
 
 
 **Mode Backtrack dengan panel log** (kotak oranye menandai langkah mundur):
+<img width="1051" height="1015" alt="image" src="https://github.com/user-attachments/assets/7ba86a47-a9ee-4c8e-816a-56bc7f162a25" />
 
