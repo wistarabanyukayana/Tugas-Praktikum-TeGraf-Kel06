@@ -24,8 +24,9 @@ Cara kerjanya:
 5. Rute selesai saat 64 kotak terisi. Untuk closed tour, rute hanya diterima jika kotak terakhir bertetangga dengan kotak awal. Jika tidak, program mundur dan mencari variasi lain.
 
 Karena Warnsdorff hanyalah heuristik (tidak menjamin hasil), ada pengaman tambahan:
-- Kandidat diacak dulu sebelum diurutkan, sehingga kotak dengan derajat yang sama dipilih dalam urutan berbeda di tiap percobaan.
-- Tiap percobaan dibatasi jumlah pemanggilan rekursifnya (*budget*) sebesar 2000. Jika habis, percobaan dibuang dan diulang dari awal dengan urutan acak lain, maksimal 2000 percobaan.
+- Kandidat diacak dulu sebelum diurutkan (pada percobaan ke-2 dst.), sehingga kotak dengan derajat yang sama dipilih dalam urutan berbeda di tiap percobaan; pada percobaan ke-1 digunakan tie-breaker Pohl (memprioritaskan kotak yang lebih jauh dari pusat papan).
+- Tiap percobaan dibatasi jumlah *backtrack*-nya (`budget`), misalnya `30` pada `find_tour` / mode Result agar cepat restart bila menemui cabang buntu, dan `300` (`VIEW_BUDGET`) pada mode Backtrack.
+- Untuk **closed tour** pada papan berukuran ganjil × ganjil (mis. 5×5, 7×7), program langsung menolak sebelum mencari karena secara matematis tidak mungkin. Selain itu, pencarian langsung memangkas (*prune*) cabang jika semua tetangga kotak awal sudah dikunjungi sebelum langkah terakhir.
 
 Alur singkat:
 
@@ -51,20 +52,25 @@ Kompleksitas:
 - Backtracking murni bersifat eksponensial (tiap kotak punya sampai 8 cabang, kedalaman 64), sehingga di papan 8 x 8 bisa tidak selesai dalam waktu wajar.
 - Dengan Warnsdorff, jika tidak perlu mundur, rute terbentuk dalam 64 langkah. Tiap langkah hanya mengurutkan paling banyak 8 kandidat dan menghitung derajatnya, jadi totalnya sekitar O(n²) untuk papan n x n.
 
+## Struktur Berkas
+
+- `TKT_Backtrack.py` — **Inti algoritma saja** (`neighbors`, `degree`, `is_closed_impossible`, `backtrack_steps`, `tour_steps`, `find_tour`). Jika dijalankan langsung, mendelegasikan ke `TKT_Utility.main()`.
+- `TKT_Utility.py` — **Utilitas & CLI/launcher** (`sq`, `parse_square`, `format_board_ascii`, `export_tour`, `run_cli`, `main`). Jika dijalankan tanpa argumen, otomatis meluncurkan `TKT_GUI.py`.
+- `TKT_GUI.py` — **Antarmuka grafis (`pygame`)** dengan papan fleksibel (`5×5` s.d. `20×20`), jendela *resizable*, bidak kuda vektor, slider kecepatan `1–60 steps/s`, panel log, ekspor `.txt`, dan panduan tombol.
+- `test_tkt_backtrack.py` — **Suite pengujian (`unittest`)** untuk kasus normal, *edge case*, batas ukuran, dan pengecekan anti-freeze UI.
+
 ## Penjelasan Kode
 
-| Bagian | Penjelasan Singkat |
-|---|---|
-| Konstanta (`N`, `CELL`, `KNIGHT_MOVES`, `SPEEDS`, ...) | Ukuran papan, ukuran tampilan, 8 arah gerak kuda, pengaturan kecepatan, dan warna. |
-| `neighbors(pos)` | Semua kotak yang bisa dicapai kuda dari `pos` dalam batas papan (sisi pada graf). |
-| `degree(pos, visited)` | Jumlah tetangga `pos` yang belum dikunjungi. Dasar aturan Warnsdorff. |
-| `sq(pos)` | Mengubah koordinat menjadi nama kotak gaya catur, misal `(0, 0)` menjadi `a8`. Dipakai di log. |
-| `backtrack_steps(path, visited, closed, ctx)` | **Inti algoritma.** Backtracking rekursif berbentuk *generator*: tiap `path` berubah, ia mengeluarkan satu event (`forward` atau `back`) beserta pesan log. |
-| `tour_steps(start, closed, ...)` | Mengulang `backtrack_steps` dengan urutan acak berbeda sampai rute ditemukan, dengan batas jumlah percobaan. |
-| `find_tour(start, closed)` | Menjalankan `tour_steps` sampai selesai tanpa menampilkan proses, hanya mengembalikan rute akhir. |
-| `Button` | Tombol persegi panjang sederhana (`clicked`, `draw`, `enabled`, `label`). |
-| `center`, `draw_square`, `draw_board`, `draw_path`, `draw_status`, `draw_log` | Fungsi menggambar: papan, garis rute dan nomor langkah, teks status, dan panel log. |
-| `main()` | State program, aksi tombol/keyboard, loop event, animasi, dan penggambaran. |
+| Bagian | Berkas | Penjelasan Singkat |
+|---|---|---|
+| `neighbors`, `degree`, `is_closed_impossible` | `TKT_Backtrack.py` | Pemodelan graf papan `N × N`, derajat Warnsdorff, dan validasi closed tour papan ganjil. |
+| `backtrack_steps(path, visited, closed, ctx, n)` | `TKT_Backtrack.py` | **Inti algoritma.** Backtracking rekursif berbentuk *generator* (`forward` / `back`) dengan tie-breaker Pohl, *pruning* tetangga awal, dan *true backtrack budget*. |
+| `tour_steps`, `find_tour` | `TKT_Backtrack.py` | Mengulang `backtrack_steps` hingga solusi ditemukan atau batas percobaan habis. |
+| `sq`, `parse_square`, `format_board_ascii`, `export_tour` | `TKT_Utility.py` | Konversi notasi catur (`a8`), render papan ASCII, dan ekspor rute ke `.txt`. |
+| `run_cli`, `main` | `TKT_Utility.py` | Runner CLI dan launcher otomatis ke GUI bila dijalankan tanpa argumen. |
+| `Button`, `Slider`, `calc_layout`, `fit_text` | `TKT_GUI.py` | Komponen UI, perhitungan tata letak *resizable*, dan pemotongan teks agar log/panel tidak meluber. |
+| `draw_board`, `draw_knight`, `draw_path`, `draw_status`, `draw_shortcuts`, `draw_help_overlay`, `draw_log` | `TKT_GUI.py` | Penggambaran papan, siluet bidak kuda, garis rute, status, daftar shortcut, overlay bantuan, dan panel log. |
+| `init_display`, `run_gui` | `TKT_GUI.py` | Inisialisasi display lintas OS (Windows HiDPI, macOS, Linux Wayland/X11) dan loop event non-blocking (pencarian *time-sliced* 12 ms/frame). |
 
 Untuk memudahkan penjelasan, kami memakai langkah kuda dari pojok kiri atas (`a8`) sebagai contoh. Dari `a8` kuda hanya punya dua langkah sah:
 
@@ -164,42 +170,69 @@ Loop utama: baca event (klik, scroll, keyboard), jalankan animasi, atur status t
 
 ## Cara Menjalankan
 
-Prasyarat: Python 3 dan pustaka pygame.
+### 1. Mode GUI (`pygame`)
 
+Prasyarat: Python 3 dan `pygame` (atau menggunakan `.venv` yang dibuat lewat `uv`):
+
+```bash
+# Menggunakan uv virtual environment (disarankan)
+.venv/bin/python The_Knights_Tour/TKT_Backtrack.py
+# atau lewat TKT_Utility.py / TKT_GUI.py:
+.venv/bin/python The_Knights_Tour/TKT_Utility.py
+.venv/bin/python The_Knights_Tour/TKT_GUI.py
 ```
-pip install pygame
-cd <folder tempat knights_tour.py berada>
-python knights_tour.py
+
+Opsi CLI untuk GUI:
+```bash
+.venv/bin/python The_Knights_Tour/TKT_GUI.py --size 6 --start d4 --mode closed --view backtrack --speed 15
 ```
 
-Jika perintah `python` tidak dikenali di Windows, gunakan `py knights_tour.py`.
+### 2. Mode Terminal / CLI (tanpa `pygame`)
 
-Ukuran jendela sekitar 840 x 810 piksel, jadi gunakan layar dengan tinggi minimal sekitar 850 piksel.
+```bash
+python3 The_Knights_Tour/TKT_Utility.py --size 8 --start a8 --mode open
+python3 The_Knights_Tour/TKT_Backtrack.py --size 6 --start c3 --mode closed --export tour.txt
+```
 
-Kontrol (tombol di panel kanan atau keyboard):
+### 3. Menjalankan Pengujian (`unittest`)
+
+```bash
+.venv/bin/python -m unittest discover -s The_Knights_Tour -p "test_*.py" -v
+```
+
+### Kontrol GUI (Panel Kanan & Keyboard)
 
 | Aksi | Tombol | Keyboard |
 |---|---|---|
 | Pilih kotak awal | Klik kotak di papan | - |
-| Jalankan / lanjutkan / ulangi | Play (Resume, Replay) | `SPACE` (bergantian play/pause) |
-| Jeda | Pause | `P` |
-| Hapus rute | Reset | `R` |
-| Ganti open / closed | Mode | `M` |
-| Ganti tampilan Result / Backtrack | View | `V` |
-| Kecepatan mode Backtrack | Speed | - |
+| Jalankan / jeda / ulangi | `Play` (`Resume`, `Replay`) | `SPACE` |
+| Jeda | `Pause` | `P` |
+| Maju 1 langkah (saat dijeda) | `Step` | `S` |
+| Hapus rute & log | `Reset` | `R` |
+| Ganti open / closed | `Mode: Open / Closed` | `M` |
+| Ubah ukuran papan (`5–20`) | `-` / `Size: NxN` (ketik) / `+` | `-` / `+` |
+| Pilih kotak awal acak | `Random Start` | `G` |
+| Ganti tampilan Result / Backtrack | `View: Result / Backtrack` | `V` |
+| Atur kecepatan (`1–60 steps/s`) | Slider `Speed` | - |
+| Simpan hasil ke `.txt` | `Export .txt` | `E` |
+| Buka panduan tombol | `Help (?)` | `H` / `?` |
 | Lihat riwayat log | Scroll mouse di atas panel log | - |
 
 ## Hasil / Output
 
+**Open tour (8×8, mode Result — bidak kuda & log langkah):**
 
-**Open tour** (mode Result):
-<img width="1045" height="1018" alt="image" src="https://github.com/user-attachments/assets/011fd1b7-a2d2-4c8c-82e4-a86fd9b9a28e" />
+![Open Tour](./assets/output_open.png)
 
+**Closed tour (8×8 dari `d4` — garis biru menutup siklus ke kotak awal):**
 
-**Closed tour** (garis biru adalah langkah penutup ke kotak awal):
-<img width="1056" height="1017" alt="image" src="https://github.com/user-attachments/assets/bed0adad-3c38-4248-ae2f-8aa01e7fc9bd" />
+![Closed Tour](./assets/output_closed.png)
 
+**Mode Backtrack (6×6 — kotak oranye menandai langkah mundur pada pencarian langsung):**
 
-**Mode Backtrack dengan panel log** (kotak oranye menandai langkah mundur):
-<img width="1051" height="1015" alt="image" src="https://github.com/user-attachments/assets/7ba86a47-a9ee-4c8e-816a-56bc7f162a25" />
+![Backtrack View](./assets/output_backtrack.png)
+
+**Panduan tombol & kontrol (`Help (?)` / `H`):**
+
+![Help Guide](./assets/output_help.png)
 

@@ -15,4 +15,4 @@
 
 ## Deskripsi
 
-<!-- Tambahkan deskripsi singkat repositori di sini -->
+Repositori tugas praktikum mata kuliah Teori Graf (Kelompok 06), berisi implementasi **Largest Monotonically Increasing Subsequence** (`Tugas_1`) dan **The Knight's Tour** (`The_Knights_Tour`, CLI & GUI `pygame`).
