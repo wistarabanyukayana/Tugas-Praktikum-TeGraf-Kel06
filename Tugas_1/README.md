@@ -20,6 +20,11 @@ Kami menentukan maksimal bilangan yang bisa diinput adalah 30 bilangan. Serta le
    
 ## Penjelasan Kode
 
+| Bagian | Penjelasan |
+|---|---|
+| class Node | Satu node pohon. Isinya label (teks yang ditampilkan), nilai (angka untuk perbandingan), anak (daftar anak), serta x dan level untuk posisi saat digambar. |
+| bangun_pohon(deret, posisi, hitung) | Langkah 1: Membuat node, lalu menambahkan sebagai anak semua angka di sebelah kanan yang lebih besar (untuk root, semua angka). Dipanggil rekursif sampai tidak ada anak lagi. hitung menghitung jumlah node. |
+| cari_lis(node, jalur, hasil) | Langkah 2. DFS dari root. Setiap anak dimasukkan ke jalur (append), ditelusuri lebih dalam, lalu dikeluarkan lagi (pop, backtrack). Jalur yang lebih panjang menggantikan hasil lama. Jalur yang sama panjang ikut disimpan tanpa duplikat. |
 
 ## Cara Menjalankan
 
