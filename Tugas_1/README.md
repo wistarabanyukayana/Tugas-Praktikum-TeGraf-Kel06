@@ -20,6 +20,16 @@ Kami menentukan maksimal bilangan yang bisa diinput adalah 30 bilangan. Serta le
    
 ## Penjelasan Kode
 
+| Bagian | Penjelasan Singkat |
+|---|---|
+| `class Node` | Satu node pohon. Isinya `label` (teks yang ditampilkan), `nilai` (angka untuk perbandingan), `anak` (daftar anak), serta `x` dan `level` untuk posisi saat digambar. |
+| `bangun_pohon(deret, posisi, hitung)` | **Langkah 1.** Membuat node, lalu menambahkan sebagai anak semua angka di sebelah kanan yang lebih besar (untuk root, semua angka). Dipanggil rekursif sampai tidak ada anak lagi. `hitung` menghitung jumlah node. |
+| `cari_lis(node, jalur, hasil)` | **Langkah 2.** DFS dari root. Setiap anak dimasukkan ke `jalur` (`append`), ditelusuri lebih dalam, lalu dikeluarkan lagi (`pop`, *backtrack*). Jalur yang lebih panjang menggantikan hasil lama. Jalur yang sama panjang ikut disimpan tanpa duplikat. |
+| `atur_posisi`, `gambar_garis`, `gambar_label`, `gambar_pohon` | **Langkah 3.** Daun diberi kolom berurutan dari kiri, dan induk diletakkan di tengah anak-anaknya. Garis `.` dan `/ \ \|` digambar dulu, baru label ditulis di atasnya, lalu dicetak per baris. Kalau lebarnya lebih dari `MAKS_LEBAR` (600 kolom), gambar tidak dibuat dan muncul pesan. |
+| `proses(deret, tampil_pohon)` | Menjalankan langkah 1 sampai 3, lalu mencetak jumlah node, jumlah edge (v − 1), panjang LIS, dan semua LIS. |
+| `input_manual`, `contoh_slide`, `deret_acak` | Tiga cara mengisi deret. Input divalidasi (harus angka dan jumlahnya tepat), jadi program tidak error kalau yang diketik salah. |
+| `main()` | Menu berulang sampai pengguna memilih keluar. |
+
 Untuk memudahkan penjelasan. Kami menggunakan contoh tree untuk deret 1, 2:
 
 ```
