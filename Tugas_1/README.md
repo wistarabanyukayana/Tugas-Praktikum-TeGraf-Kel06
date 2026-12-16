@@ -28,7 +28,29 @@ root
 │   └── 2
 └── 2
 ```
+1. ```class Node```
+   Setiap node menyimpan:
+   - `label`: Teks yang ditampilkan. Misal: "root", "1", "2". Akan digunakan untuk menggambar tree
+   - `nilai`: Angkanya. root = 0. Akan digunakan untuk membandingkan dan mencatata jalur LIS
+   - `anak`: Daftar node anaknya, diawali dengan kosong. Akan digunakan untuk membentuk pohon
+   - `x` dan `level`: Kolom dan kedalaman, diawali dengan 0. Akan digunakan untuk menggambar (diisi `atur_posisi`)
 
+2. `bangun_pohon(deret, posisi, hitung)`: membangun pohon (Langkah 1)
+   - `posisi`: indeks angka di deret. Nilai -1 berarti root, karena root bukan angka dari deret.
+   - `hitung`: daftar berisi satu angka, [0], yang bertambah satu setiap node dibuat. Dipakai daftar, bukan angka biasa, supaya perubahan terbawa keluar dari semua pemanggilan rekursif.
+
+     Langkah-langkahnya:
+     1. Tambah penghitung node, lalu buat node. Kalau posisi == -1 namanya "root", kalau bukan namanya angka di deret[posisi].
+     2. Cek semua angka di sebelah kanan: for j in range(posisi + 1, len(deret)). Untuk root, semuanya jadi anak. Untuk node lain, hanya yang lebih besar (deret[j] > deret[posisi]).
+     3. Untuk setiap angka yang lolos, panggil bangun_pohon lagi (rekursif) dan pasang hasilnya sebagai anak.
+     4. Kembalikan node itu.
+    
+     Contoh menggunakan deret 1, 2:
+     1. Root, lalu angka di kanan: 1 dan 2, keduanya jadi anak.
+     2. Untuk 1: angka di kanannya adalah 2, dan 2 > 1, jadi 2 jadi anak dari 1.
+     3. Untuk 2 (anak root): tidak ada angka di kanannya, jadi ia daun.
+     4. Total 4 node, sehingga hitung menjadi 4.
+     
 
 ## Cara Menjalankan
 
