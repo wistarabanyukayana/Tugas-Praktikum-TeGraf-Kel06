@@ -28,7 +28,7 @@ root
 │   └── 2
 └── 2
 ```
-1. ```class Node```
+#### 1. ```class Node``` 
    Setiap node menyimpan:
    - `label`: Teks yang ditampilkan. Misal: "root", "1", "2". Akan digunakan untuk menggambar tree
    - `nilai`: Angkanya. root = 0. Akan digunakan untuk membandingkan dan mencatata jalur LIS
@@ -125,4 +125,5 @@ Lebarkan jendela terminal agar gambar pohon tidak terpotong.
 
 ## Hasil / Output
 
-<!-- Contoh output atau screenshot hasil -->
+<img width="1070" height="817" alt="image" src="https://github.com/user-attachments/assets/b4efc90c-3a5f-49ff-acf0-e83c25ee4c17" />
+
