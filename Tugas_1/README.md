@@ -35,7 +35,7 @@ root
    - `anak`: Daftar node anaknya, diawali dengan kosong. Akan digunakan untuk membentuk pohon
    - `x` dan `level`: Kolom dan kedalaman, diawali dengan 0. Akan digunakan untuk menggambar (diisi `atur_posisi`)
 
-#### 2. `bangun_pohon(deret, posisi, hitung)`: membangun pohon (Langkah 1)
+#### 2. `bangun_pohon(deret, posisi, hitung)`: membangun pohon (Langkah 1) 
    - `posisi`: indeks angka di deret. Nilai -1 berarti root, karena root bukan angka dari deret.
    - `hitung`: daftar berisi satu angka, [0], yang bertambah satu setiap node dibuat. Dipakai daftar, bukan angka biasa, supaya perubahan terbawa keluar dari semua pemanggilan rekursif.
 
